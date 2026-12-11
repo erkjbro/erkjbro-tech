@@ -1,14 +1,14 @@
-import { render } from "@testing-library/react";
+import { render } from '@testing-library/react';
 
-import { StyledProvider } from "./styled-context";
-import "./matchMedia.mock";
+import { StyledProvider } from './styled-context';
+import './matchMedia.mock';
 
-describe("StyledContext", () => {
-  it("should render successfully", () => {
+describe('StyledContext', () => {
+  it('should render successfully', () => {
     const { baseElement } = render(
       <StyledProvider>
         <div>Test</div>
-      </StyledProvider>
+      </StyledProvider>,
     );
 
     expect(baseElement).toBeTruthy();

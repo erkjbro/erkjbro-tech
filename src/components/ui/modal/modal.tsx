@@ -1,10 +1,9 @@
-import { FC, useState } from "react";
+import { FC, useState } from 'react';
 
-import { CloseButton, ModalContent, StyledModal } from "./modal.styled";
+import { CloseButton, ModalContent, StyledModal } from './modal.styled';
 
 /* eslint-disable-next-line */
-export interface ModalProps {
-}
+export interface ModalProps {}
 
 const Modal: FC<ModalProps> = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);

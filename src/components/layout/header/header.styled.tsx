@@ -1,5 +1,5 @@
-import styled from "styled-components";
-import { NavLink } from "react-router";
+import styled from 'styled-components';
+import { NavLink } from 'react-router';
 
 export const StyledNav = styled.nav`
   width: 100vw;
@@ -36,10 +36,9 @@ export const NavLinks = styled.ul`
   justify-content: space-evenly;
   overflow: visible;
 
-
   @media (min-width: 480px) {
     justify-content: flex-end;
-    width: 70%;    
+    width: 70%;
 
     li {
       overflow: visible;
@@ -55,7 +54,9 @@ export const NavLinks = styled.ul`
     font-weight: bold;
     padding: 0 1.2rem;
 
-    &:hover, &:active, &.active {
+    &:hover,
+    &:active,
+    &.active {
       color: ${({ theme }) => theme.secondary};
     }
   }
@@ -83,7 +84,7 @@ export const ThemeToggle = styled.label`
   input {
     align-self: flex-end;
   }
-  
+
   @media (min-width: 480px) {
     input {
       align-self: center;
@@ -106,7 +107,8 @@ export const SiteBrand = styled(NavLink)`
 `;
 
 export const StyledNavLink = styled(NavLink)`
-  &:active, &.active {
+  &:active,
+  &.active {
     animation: none;
 
     @media (prefers-reduced-motion: no-preference) and (min-width: 480px) {
@@ -117,5 +119,5 @@ export const StyledNavLink = styled(NavLink)`
   &:focus-visible {
     border-color: transparent;
     border-bottom: ${({ theme }) => theme.secondary};
-  }           
+  }
 `;

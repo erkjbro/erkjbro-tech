@@ -1,22 +1,29 @@
-import { type FC, useContext, useEffect } from "react";
-import { ThemeContext } from "styled-components";
+import { type FC, useContext, useEffect } from 'react';
+import { ThemeContext } from 'styled-components';
 
-import { StyledContext } from "@/components/ui";
-import Logo from "./assets/ejb-black-logo-v2.png";
-import { NavLinks, SiteBrand, StyledNav, StyledNavLink, ThemeToggle } from "./header.styled";
+import { StyledContext } from '@/components/ui';
+import Logo from './assets/ejb-black-logo-v2.png';
+import {
+  NavLinks,
+  SiteBrand,
+  StyledNav,
+  StyledNavLink,
+  ThemeToggle,
+} from './header.styled';
 
 const Header: FC = () => {
   const themeContext = useContext(ThemeContext);
-  const { activeTheme, ThemeOptions, updateActiveTheme } = useContext(StyledContext);
+  const { activeTheme, ThemeOptions, updateActiveTheme } =
+    useContext(StyledContext);
 
-  useEffect(() => (
-    console.log("Current theme: ", themeContext)
-  ), [themeContext]);
+  useEffect(() => console.log('Current theme: ', themeContext), [themeContext]);
 
-  const handleThemeUpdate = () => updateActiveTheme(
-    activeTheme === ThemeOptions.Dark ? (
-      ThemeOptions.Light) : (ThemeOptions.Dark)
-  );
+  const handleThemeUpdate = () =>
+    updateActiveTheme(
+      activeTheme === ThemeOptions.Dark
+        ? ThemeOptions.Light
+        : ThemeOptions.Dark,
+    );
 
   return (
     <StyledNav>
@@ -28,23 +35,18 @@ const Header: FC = () => {
 
       <NavLinks>
         <li>
-          <StyledNavLink to="/">
-            Portfolio
-          </StyledNavLink>
+          <StyledNavLink to="/">Portfolio</StyledNavLink>
         </li>
         <li>
-          <StyledNavLink to="/about">
-            About Me
-          </StyledNavLink>
+          <StyledNavLink to="/about">About Me</StyledNavLink>
         </li>
       </NavLinks>
 
-      <ThemeToggle htmlFor={"darkmode-toggle"}>
-        Dark Mode
-        &nbsp;
+      <ThemeToggle htmlFor={'darkmode-toggle'}>
+        Dark Mode &nbsp;
         <input
-          type={"checkbox"}
-          id={"darkmode-toggle"}
+          type={'checkbox'}
+          id={'darkmode-toggle'}
           checked={activeTheme === ThemeOptions.Dark}
           onChange={handleThemeUpdate}
         />

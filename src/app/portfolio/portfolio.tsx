@@ -1,12 +1,12 @@
-import { type FC, Suspense } from "react";
-import { Await, useLoaderData } from "react-router";
-import ReactMarkdown from "react-markdown";
+import { type FC, Suspense } from 'react';
+import { Await, useLoaderData } from 'react-router';
+import ReactMarkdown from 'react-markdown';
 
-import { PortfolioContent, StyledPortfolio } from "./portfolio.styled";
-import type { StaticPageFields } from "@/lib/contentful";
+import { PortfolioContent, StyledPortfolio } from './portfolio.styled';
+import type { StaticPageFields } from '@/lib/contentful';
 
 const Portfolio: FC = () => {
-  const data = useLoaderData() as { payload: StaticPageFields};
+  const data = useLoaderData() as { payload: StaticPageFields };
 
   return (
     <StyledPortfolio>
@@ -21,9 +21,7 @@ const Portfolio: FC = () => {
                 <h1>{portfolio.header}</h1>
               </div>
               <PortfolioContent>
-                <ReactMarkdown>
-                  {portfolio.body}
-                </ReactMarkdown>
+                <ReactMarkdown>{portfolio.body}</ReactMarkdown>
               </PortfolioContent>
             </>
           )}
