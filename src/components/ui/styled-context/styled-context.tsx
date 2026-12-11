@@ -24,19 +24,20 @@ interface StyledProviderProps {
   children: ReactNode;
 }
 
+const DARK_THEME_QUERY = "(prefers-color-scheme: dark)";
+
 const StyledProvider: FC<StyledProviderProps> = ({ children }) => {
-  const [activeTheme, setActiveTheme] = useState<ThemeOptions>(ThemeOptions.Light);
+  // Read the system preference up front so dark-mode users don't see a light flash.
+  const [activeTheme, setActiveTheme] = useState<ThemeOptions>(() =>
+    window.matchMedia(DARK_THEME_QUERY).matches ? ThemeOptions.Dark : ThemeOptions.Light
+  );
 
   const updateActiveTheme = useCallback((newTheme: ThemeOptions) => {
     setActiveTheme(newTheme);
   }, []);
 
   useEffect(() => {
-    const darkThemeMq: MediaQueryList = window.matchMedia("(prefers-color-scheme: dark)");
-
-    if (darkThemeMq.matches) {
-      updateActiveTheme(ThemeOptions.Dark);
-    }
+    const darkThemeMq: MediaQueryList = window.matchMedia(DARK_THEME_QUERY);
 
     const mqListener = (e: MediaQueryListEvent): void => {
       console.log("System theme preference changed: ", e);

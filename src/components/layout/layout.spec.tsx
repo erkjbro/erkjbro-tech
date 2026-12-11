@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router";
 
 import Layout from './layout';
 

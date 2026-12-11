@@ -23,9 +23,20 @@ Contentful credentials are read from `VITE_CONTENT_SPACE_ID` and `VITE_CONTENT_A
 | `npm run build`     | Production build to `dist/`                        |
 | `npm run preview`   | Serve the production build at http://localhost:4300 |
 | `npm test`          | Unit tests (Vitest)                                |
-| `npm run typecheck` | TypeScript check                                   |
-| `npm run lint`      | ESLint                                             |
-| `npm run e2e`       | Cypress smoke test (requires `npm start` running)  |
+| `npm run typecheck` | TypeScript check (app, Vite config, e2e)           |
+| `npm run lint`      | ESLint (`eslint.config.js`)                        |
+| `npm run format`    | Prettier (`format:check` to check only)            |
+| `npm run e2e`       | Cypress smoke tests against a production build     |
+| `npm run e2e:open`  | Cypress UI against the dev server                  |
+
+The e2e scripts start their own server on port 4300 in `e2e` mode (`.env.e2e`) and stub
+Contentful with `e2e/src/fixtures/portfolio-entry.json`, so they need no credentials.
+
+## CI
+
+GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on pull requests into
+and pushes to `dev` and `main`: typecheck, lint, unit tests and build in one job, and `npm run e2e`
+in another. Amplify deploys separately; a successful Amplify build doesn't mean these checks pass.
 
 ## Layout
 

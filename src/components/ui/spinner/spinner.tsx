@@ -1,5 +1,5 @@
 import { type FC } from "react";
-import HashLoader from "react-spinners/HashLoader";
+import { HashLoader } from "react-spinners";
 
 import { StyledSpinner } from "./spinner.styled";
 

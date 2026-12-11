@@ -1,5 +1,5 @@
 import { type FC, Suspense } from "react";
-import { Await, useLoaderData } from "react-router-dom";
+import { Await, useLoaderData } from "react-router";
 import ReactMarkdown from "react-markdown";
 
 import { PortfolioContent, StyledPortfolio } from "./portfolio.styled";
