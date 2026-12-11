@@ -23,8 +23,9 @@ Contentful credentials are read from `VITE_CONTENT_SPACE_ID` and `VITE_CONTENT_A
 | `npm run build`     | Production build to `dist/`                        |
 | `npm run preview`   | Serve the production build at http://localhost:4300 |
 | `npm test`          | Unit tests (Vitest)                                |
-| `npm run typecheck` | TypeScript check                                   |
-| `npm run lint`      | ESLint                                             |
+| `npm run typecheck` | TypeScript check (app, Vite config, e2e)           |
+| `npm run lint`      | ESLint (`eslint.config.js`)                        |
+| `npm run format`    | Prettier (`format:check` to check only)            |
 | `npm run e2e`       | Cypress smoke test (requires `npm start` running)  |
 
 ## Layout
