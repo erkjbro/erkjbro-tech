@@ -13,15 +13,21 @@ const PORTFOLIO = {
 describe('Portfolio', () => {
   it('renders the loader data as a heading and markdown', async () => {
     const router = createMemoryRouter([
-      { path: '/', element: <Portfolio />, loader: () => ({ payload: PORTFOLIO }) },
+      {
+        path: '/',
+        element: <Portfolio />,
+        loader: () => ({ payload: PORTFOLIO }),
+      },
     ]);
     render(<RouterProvider router={router} />);
 
-    expect(await screen.findByRole('heading', { name: 'Erik J Brown' })).toBeTruthy();
+    expect(
+      await screen.findByRole('heading', { name: 'Erik J Brown' }),
+    ).toBeTruthy();
     expect(screen.getByText('markdown').tagName).toBe('STRONG');
-    expect(screen.getByRole('link', { name: 'link' }).getAttribute('href')).toBe(
-      'https://example.com'
-    );
+    expect(
+      screen.getByRole('link', { name: 'link' }).getAttribute('href'),
+    ).toBe('https://example.com');
   });
 });
 

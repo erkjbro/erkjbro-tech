@@ -6,14 +6,24 @@
   "items": [
     {
       "sys": {
-        "space": { "sys": { "type": "Link", "linkType": "Space", "id": "e2e-space" } },
+        "space": {
+          "sys": { "type": "Link", "linkType": "Space", "id": "e2e-space" }
+        },
         "id": "6z4kT13Z1nzOQ9NlxoMIgN",
         "type": "Entry",
         "createdAt": "2023-04-04T20:15:52.797Z",
         "updatedAt": "2023-04-20T20:14:17.730Z",
-        "environment": { "sys": { "id": "master", "type": "Link", "linkType": "Environment" } },
+        "environment": {
+          "sys": { "id": "master", "type": "Link", "linkType": "Environment" }
+        },
         "revision": 1,
-        "contentType": { "sys": { "type": "Link", "linkType": "ContentType", "id": "staticPage" } },
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "staticPage"
+          }
+        },
         "locale": "en-US"
       },
       "fields": {

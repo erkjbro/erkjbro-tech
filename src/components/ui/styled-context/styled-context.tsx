@@ -1,11 +1,18 @@
-import { createContext, type FC, type ReactNode, useCallback, useEffect, useState } from "react";
-import { ThemeProvider } from "styled-components";
+import {
+  createContext,
+  type FC,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useState,
+} from 'react';
+import { ThemeProvider } from 'styled-components';
 
-import { THEMES } from "./constants";
+import { THEMES } from './constants';
 
 enum ThemeOptions {
-  Light = "light",
-  Dark = "dark"
+  Light = 'light',
+  Dark = 'dark',
 }
 
 interface StyledContextProps {
@@ -17,19 +24,23 @@ interface StyledContextProps {
 const StyledContext = createContext<StyledContextProps>({
   activeTheme: ThemeOptions.Light,
   ThemeOptions,
-  updateActiveTheme: () => { /* do nothing */ }
+  updateActiveTheme: () => {
+    /* do nothing */
+  },
 });
 
 interface StyledProviderProps {
   children: ReactNode;
 }
 
-const DARK_THEME_QUERY = "(prefers-color-scheme: dark)";
+const DARK_THEME_QUERY = '(prefers-color-scheme: dark)';
 
 const StyledProvider: FC<StyledProviderProps> = ({ children }) => {
   // Read the system preference up front so dark-mode users don't see a light flash.
   const [activeTheme, setActiveTheme] = useState<ThemeOptions>(() =>
-    window.matchMedia(DARK_THEME_QUERY).matches ? ThemeOptions.Dark : ThemeOptions.Light
+    window.matchMedia(DARK_THEME_QUERY).matches
+      ? ThemeOptions.Dark
+      : ThemeOptions.Light,
   );
 
   const updateActiveTheme = useCallback((newTheme: ThemeOptions) => {
@@ -40,28 +51,24 @@ const StyledProvider: FC<StyledProviderProps> = ({ children }) => {
     const darkThemeMq: MediaQueryList = window.matchMedia(DARK_THEME_QUERY);
 
     const mqListener = (e: MediaQueryListEvent): void => {
-      console.log("System theme preference changed: ", e);
-      updateActiveTheme(e.matches ?
-        ThemeOptions.Dark : ThemeOptions.Light
-      );
+      console.log('System theme preference changed: ', e);
+      updateActiveTheme(e.matches ? ThemeOptions.Dark : ThemeOptions.Light);
     };
 
-    darkThemeMq.addEventListener("change", mqListener);
+    darkThemeMq.addEventListener('change', mqListener);
 
-    return () => darkThemeMq.removeEventListener("change", mqListener);
+    return () => darkThemeMq.removeEventListener('change', mqListener);
   }, [updateActiveTheme]);
 
   const value = {
     activeTheme,
     ThemeOptions,
-    updateActiveTheme
+    updateActiveTheme,
   };
 
   return (
     <StyledContext.Provider value={value}>
-      <ThemeProvider theme={THEMES[activeTheme]}>
-        {children}
-      </ThemeProvider>
+      <ThemeProvider theme={THEMES[activeTheme]}>{children}</ThemeProvider>
     </StyledContext.Provider>
   );
 };

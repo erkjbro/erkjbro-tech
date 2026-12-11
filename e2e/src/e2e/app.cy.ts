@@ -9,7 +9,11 @@ describe('erkjbro-tech', () => {
 
     cy.get('h1').should('have.text', 'Erik J Brown');
     cy.contains('strong', 'e2e fixture');
-    cy.contains('a', 'GitHub').should('have.attr', 'href', 'https://github.com/erkjbro');
+    cy.contains('a', 'GitHub').should(
+      'have.attr',
+      'href',
+      'https://github.com/erkjbro',
+    );
   });
 
   it('navigates to the About page', () => {
@@ -38,7 +42,9 @@ describe('erkjbro-tech', () => {
       cy.get('#darkmode-toggle').check();
       cy.get('#darkmode-toggle').should('be.checked');
       cy.get('nav').should(($navAfter) => {
-        expect(getComputedStyle($navAfter[0]).backgroundColor).not.to.eq(lightBackground);
+        expect(getComputedStyle($navAfter[0]).backgroundColor).not.to.eq(
+          lightBackground,
+        );
       });
     });
   });
