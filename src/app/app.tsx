@@ -1,7 +1,7 @@
 import type { FC } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-import { Spinner } from "@erkjbro-tech/shared/ui";
+import { Spinner } from "@/components/ui";
 import { routes } from "./routes";
 
 const router = createBrowserRouter(

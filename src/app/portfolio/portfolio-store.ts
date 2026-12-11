@@ -1,6 +1,6 @@
 import { defer } from "react-router-dom";
 
-import { ContentfulApi, ContentTypes } from "@erkjbro-tech/shared/apis";
+import { ContentfulApi, ContentTypes } from "@/lib/contentful";
 
 const SPACE_ID: string = import.meta.env.VITE_CONTENT_SPACE_ID;
 const API_KEY: string = import.meta.env.VITE_CONTENT_API_KEY;
