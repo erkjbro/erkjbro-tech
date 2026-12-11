@@ -3,7 +3,7 @@ import { Await, useLoaderData } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 
 import { PortfolioContent, StyledPortfolio } from "./portfolio.styled";
-import type { StaticPageFields } from "@erkjbro-tech/shared/apis";
+import type { StaticPageFields } from "@/lib/contentful";
 
 const Portfolio: FC = () => {
   const data = useLoaderData() as { payload: StaticPageFields};

@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from "react";
 
 import { StyledFooter, FooterContent} from "./footer.styled";
-import { ContactFields } from "@erkjbro-tech/shared/apis";
+import { ContactFields } from "@/lib/contentful";
 
 export interface FooterProps {
   links: ContactFields[];
