@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { Outlet, useNavigation } from "react-router-dom";
+import { Outlet, useNavigation } from "react-router";
 
 import Header from "./header/header";
 import Footer from "./footer/footer";
