@@ -1,13 +1,45 @@
-import { getHeading } from '../support/app.po';
-
 describe('erkjbro-tech', () => {
-  beforeEach(() => cy.visit('/'));
+  beforeEach(() => {
+    cy.stubContentful();
+  });
 
-  it('should display heading on portfolio page', () => {
-    // // Custom command example, see `../support/commands.ts` file
-    // cy.login('my-email@something.com', 'myPassword');
+  it('renders the portfolio from Contentful', () => {
+    cy.visit('/');
+    cy.wait('@contentful');
 
-    // Function helper example, see `../support/app.po.ts` file
-    getHeading().contains('Erik J Brown');
+    cy.get('h1').should('have.text', 'Erik J Brown');
+    cy.contains('strong', 'e2e fixture');
+    cy.contains('a', 'GitHub').should('have.attr', 'href', 'https://github.com/erkjbro');
+  });
+
+  it('navigates to the About page', () => {
+    cy.visit('/');
+    cy.contains('nav a', 'About Me').click();
+
+    cy.location('pathname').should('eq', '/about');
+    cy.get('h1').should('have.text', 'About me!');
+  });
+
+  it('toggles dark mode', () => {
+    cy.visit('/', {
+      onBeforeLoad(win) {
+        cy.stub(win, 'matchMedia').callsFake((query: string) => ({
+          matches: false,
+          media: query,
+          addEventListener: () => undefined,
+          removeEventListener: () => undefined,
+        }));
+      },
+    });
+
+    cy.get('#darkmode-toggle').should('not.be.checked');
+    cy.get('nav').then(($nav) => {
+      const lightBackground = getComputedStyle($nav[0]).backgroundColor;
+      cy.get('#darkmode-toggle').check();
+      cy.get('#darkmode-toggle').should('be.checked');
+      cy.get('nav').should(($navAfter) => {
+        expect(getComputedStyle($navAfter[0]).backgroundColor).not.to.eq(lightBackground);
+      });
+    });
   });
 });

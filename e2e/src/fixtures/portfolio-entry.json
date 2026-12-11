@@ -1,0 +1,26 @@
+{
+  "sys": { "type": "Array" },
+  "total": 1,
+  "skip": 0,
+  "limit": 100,
+  "items": [
+    {
+      "sys": {
+        "space": { "sys": { "type": "Link", "linkType": "Space", "id": "e2e-space" } },
+        "id": "6z4kT13Z1nzOQ9NlxoMIgN",
+        "type": "Entry",
+        "createdAt": "2023-04-04T20:15:52.797Z",
+        "updatedAt": "2023-04-20T20:14:17.730Z",
+        "environment": { "sys": { "id": "master", "type": "Link", "linkType": "Environment" } },
+        "revision": 1,
+        "contentType": { "sys": { "type": "Link", "linkType": "ContentType", "id": "staticPage" } },
+        "locale": "en-US"
+      },
+      "fields": {
+        "title": "Portfolio",
+        "header": "Erik J Brown",
+        "body": "Hello from the **e2e fixture**. See [GitHub](https://github.com/erkjbro)."
+      }
+    }
+  ]
+}
