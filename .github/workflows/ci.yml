@@ -60,9 +60,10 @@ jobs:
 
       - run: npx cypress verify
 
-      # Builds in `e2e` mode and runs Cypress against `vite preview`.
-      # Contentful is stubbed, so no secrets are needed.
-      - run: npm run e2e
+      # Builds in `e2e` mode and runs Cypress in Chrome (preinstalled on the
+      # runner) against `vite preview`. Contentful is stubbed, so no secrets
+      # are needed.
+      - run: npm run e2e:ci
 
       - name: Upload screenshots of failed tests
         if: failure()
