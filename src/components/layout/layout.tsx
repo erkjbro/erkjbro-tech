@@ -10,18 +10,11 @@ import { LINK_DATA } from "./links.data";
 export const Layout: FC = () => {
   const navigation = useNavigation();
 
-  const BodyContent = () => {
-    if (navigation.state !== "idle") {
-      return <Spinner />;
-    }
-    return <Outlet />;
-  };
-
   return (
     <StyledLayout>
       <Header />
       <LayoutBody>
-        <BodyContent />
+        {navigation.state === "idle" ? <Outlet /> : <Spinner />}
       </LayoutBody>
       <Footer links={LINK_DATA} />
     </StyledLayout>
