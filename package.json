@@ -18,7 +18,7 @@
   },
   "private": true,
   "engines": {
-    "node": ">=22.12"
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
   },
   "dependencies": {
     "contentful": "^9.3.3",
