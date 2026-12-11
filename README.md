@@ -27,6 +27,7 @@ Contentful credentials are read from `VITE_CONTENT_SPACE_ID` and `VITE_CONTENT_A
 | `npm run lint`      | ESLint (`eslint.config.js`)                         |
 | `npm run format`    | Prettier (`format:check` to check only)             |
 | `npm run e2e`       | Cypress smoke tests against a production build      |
+| `npm run e2e:ci`    | Same, in Chrome (used by CI)                        |
 | `npm run e2e:open`  | Cypress UI against the dev server                   |
 
 The e2e scripts start their own server on port 4300 in `e2e` mode (`.env.e2e`) and stub
