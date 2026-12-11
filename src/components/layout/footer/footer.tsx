@@ -1,7 +1,7 @@
-import type { FC, ReactNode } from "react";
+import type { FC, ReactNode } from 'react';
 
-import { StyledFooter, FooterContent} from "./footer.styled";
-import { ContactFields } from "@/lib/contentful";
+import { StyledFooter, FooterContent } from './footer.styled';
+import { ContactFields } from '@/lib/contentful';
 
 export interface FooterProps {
   links: ContactFields[];
@@ -17,7 +17,7 @@ const Footer: FC<FooterProps> = ({ links }) => {
       </FooterContent>
     </StyledFooter>
   );
-}
+};
 
 interface HtmlLinkProps {
   children?: ReactNode;
@@ -26,25 +26,27 @@ interface HtmlLinkProps {
 }
 
 const HtmlLink: FC<HtmlLinkProps> = ({ href, text, children }) => {
-  const aProps = isValidHttpUrl(href) ? ({
-    href,
-    hrefLang: "en-US",
-    target: "_blank",
-    rel: "noopener noreferrer"
-  }) : ({
-    href,
-    target: "_blank"
-  });
+  const aProps = isValidHttpUrl(href)
+    ? {
+        href,
+        hrefLang: 'en-US',
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      }
+    : {
+        href,
+        target: '_blank',
+      };
 
   return (
-    <li><a {...aProps}>
-      {children ?? text}
-    </a></li>
+    <li>
+      <a {...aProps}>{children ?? text}</a>
+    </li>
   );
 };
 
 const isValidHttpUrl = (val: string): boolean => {
-  const re = new RegExp("^(http|https)://", "i");
+  const re = new RegExp('^(http|https)://', 'i');
   return re.test(val);
 };
 

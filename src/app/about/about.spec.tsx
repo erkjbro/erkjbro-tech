@@ -1,13 +1,13 @@
 import { render } from '@testing-library/react';
-import { createBrowserRouter, RouterProvider } from "react-router";
+import { createBrowserRouter, RouterProvider } from 'react-router';
 
 import About from './about';
 
 const router = createBrowserRouter([
   {
-    path: "/",
+    path: '/',
     element: <About />,
-  }
+  },
 ]);
 
 describe('About', () => {

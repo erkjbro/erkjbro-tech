@@ -1,13 +1,13 @@
 import { render } from '@testing-library/react';
-import { createBrowserRouter, RouterProvider } from "react-router";
+import { createBrowserRouter, RouterProvider } from 'react-router';
 
 import Layout from './layout';
 
 const router = createBrowserRouter([
   {
-    path: "/",
+    path: '/',
     element: <Layout />,
-  }
+  },
 ]);
 
 describe('Layout', () => {

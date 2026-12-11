@@ -1,11 +1,11 @@
-import styled from "styled-components";
+import styled from 'styled-components';
 
 interface StyledModalProps {
   $isOpen?: boolean;
 }
 
 export const StyledModal = styled.div<StyledModalProps>`
-  display: ${({ $isOpen }) => ($isOpen ? "block" : "none")};
+  display: ${({ $isOpen }) => ($isOpen ? 'block' : 'none')};
   position: fixed;
   z-index: 1;
   left: 0;
@@ -26,7 +26,7 @@ export const ModalContent = styled.div<ModalContentProps>`
   padding: 20px;
   border: none;
   border-radius: 5px;
-  width: ${({ $width }) => ($width ? `${$width}px` : "auto")};
+  width: ${({ $width }) => ($width ? `${$width}px` : 'auto')};
 `;
 
 // TODO: Create a button component for the UI library.

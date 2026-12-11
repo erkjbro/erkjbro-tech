@@ -1,7 +1,7 @@
-import type { FC } from "react";
-import { useLoaderData } from "react-router";
+import type { FC } from 'react';
+import { useLoaderData } from 'react-router';
 
-import { StyledAbout } from "./about.styled";
+import { StyledAbout } from './about.styled';
 
 export const loader = async (): Promise<string> => {
   await new Promise((r) => setTimeout(r, 500));
@@ -14,7 +14,10 @@ export const About: FC = () => {
   return (
     <StyledAbout>
       <h1>About me!</h1>
-      <p>My name is Erik. I like video games, building PC&apos;s, Jeeps, Mountain Bikes, and more!</p>
+      <p>
+        My name is Erik. I like video games, building PC&apos;s, Jeeps, Mountain
+        Bikes, and more!
+      </p>
       <p>{`${data}`}</p>
     </StyledAbout>
   );
