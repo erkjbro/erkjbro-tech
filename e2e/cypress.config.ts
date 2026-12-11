@@ -1,8 +1,14 @@
 import { defineConfig } from 'cypress';
-import { nxE2EPreset } from '@nx/cypress/plugins/cypress-preset';
 
+// Expects the dev server to be running (`npm start`).
 export default defineConfig({
-  e2e: nxE2EPreset(__dirname, {
-    bundler: 'vite',
-  }),
+  e2e: {
+    baseUrl: 'http://localhost:4200',
+    specPattern: 'src/e2e/**/*.cy.ts',
+    supportFile: 'src/support/e2e.ts',
+    fixturesFolder: 'src/fixtures',
+    screenshotsFolder: '../dist/cypress/screenshots',
+    videosFolder: '../dist/cypress/videos',
+    video: false,
+  },
 });

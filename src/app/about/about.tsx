@@ -14,7 +14,7 @@ export const About: FC = () => {
   return (
     <StyledAbout>
       <h1>About me!</h1>
-      <p>My name is Erik. I like video games, building PC's, Jeeps, Mountain Bikes, and more!</p>
+      <p>My name is Erik. I like video games, building PC&apos;s, Jeeps, Mountain Bikes, and more!</p>
       <p>{`${data}`}</p>
     </StyledAbout>
   );

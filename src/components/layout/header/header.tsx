@@ -1,7 +1,7 @@
 import { type FC, useContext, useEffect } from "react";
 import { ThemeContext } from "styled-components";
 
-import { StyledContext } from "@erkjbro-tech/shared/ui";
+import { StyledContext } from "@/components/ui";
 import Logo from "./assets/ejb-black-logo-v2.png";
 import { NavLinks, SiteBrand, StyledNav, StyledNavLink, ThemeToggle } from "./header.styled";
 

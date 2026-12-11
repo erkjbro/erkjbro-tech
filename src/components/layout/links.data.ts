@@ -1,4 +1,4 @@
-import { ContactFields } from "@erkjbro-tech/shared/apis";
+import { ContactFields } from "@/lib/contentful";
 
 export const LINK_DATA: ContactFields[] = [
   { title: "", href: "mailto:erkjbro@erikjbrown.tech", text: "Email" },

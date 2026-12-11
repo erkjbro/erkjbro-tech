@@ -2,15 +2,14 @@ import { render } from '@testing-library/react';
 
 import App from './app';
 
+// Swap in a loader-free route tree so the test doesn't hit Contentful.
+vi.mock('./routes', () => ({
+  routes: [{ path: '/', element: <h1>Home</h1> }],
+}));
+
 describe('App', () => {
   it('should render successfully', () => {
-    const { baseElement } = render(<App />);
-    expect(baseElement).toBeTruthy();
+    const { getByRole } = render(<App />);
+    expect(getByRole('heading', { name: 'Home' })).toBeTruthy();
   });
-
-  // TODO: Make test meaningful for this app.
-  // it('should have a greeting as the title', () => {
-  //   const { getByText } = render(<App />);
-  //   expect(getByText(/Welcome erkjbro-tech/gi)).toBeTruthy();
-  // });
 });

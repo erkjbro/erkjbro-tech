@@ -2,9 +2,9 @@ import { type ContentfulClientApi, createClient } from "contentful";
 import type { ContactFields, StaticPageFields, AllFields } from "./types";
 
 export enum ContentTypes {
-  ABOUT = "place_id_here",
+  ABOUT = "about_id_placeholder",
   PORTFOLIO = "6z4kT13Z1nzOQ9NlxoMIgN",
-  CONTACT = "place_id_here",
+  CONTACT = "contact_id_placeholder",
 }
 
 export class ContentfulApi {
@@ -34,3 +34,4 @@ export class ContentfulApi {
     return response.fields as AllFields;
   }
 }
+export * from "./types";
