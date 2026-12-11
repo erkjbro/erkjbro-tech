@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import { useLoaderData } from "react-router-dom";
+import { useLoaderData } from "react-router";
 
 import { StyledAbout } from "./about.styled";
 

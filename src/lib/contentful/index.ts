@@ -8,7 +8,7 @@ export enum ContentTypes {
 }
 
 export class ContentfulApi {
-  private client: ContentfulClientApi;
+  private client: ContentfulClientApi<undefined>;
   private readonly spaceId: string;
   private readonly accessToken: string;
 

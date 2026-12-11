@@ -1,9 +1,10 @@
 import { FC } from "react";
-import { Outlet, type RouteObject, useRouteError } from "react-router-dom";
+import { Outlet, type RouteObject, useRouteError } from "react-router";
 
 import Portfolio from "./portfolio/portfolio";
 import { portfolioLoader } from './portfolio/portfolio-store';
 import { Layout } from "@/components/layout";
+import { Spinner } from "@/components/ui";
 
 const RootErrorBoundary: FC = () => {
   const error = useRouteError() as Error;
@@ -25,6 +26,7 @@ export const routes: RouteObject[] = [
   {
     path: "/",
     element: <Layout />,
+    hydrateFallbackElement: <Spinner />,
     children: [
       {
         path: "",

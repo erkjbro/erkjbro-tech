@@ -1,7 +1,7 @@
 import type { FC } from "react";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
 
-import { Spinner } from "@/components/ui";
 import { routes } from "./routes";
 
 const router = createBrowserRouter(
@@ -10,10 +10,7 @@ const router = createBrowserRouter(
 
 const App: FC = () => {
   return (
-    <RouterProvider
-      router={router}
-      fallbackElement={<Spinner />}
-    />
+    <RouterProvider router={router} />
   );
 };
 
