@@ -32,6 +32,12 @@ Contentful credentials are read from `VITE_CONTENT_SPACE_ID` and `VITE_CONTENT_A
 The e2e scripts start their own server on port 4300 in `e2e` mode (`.env.e2e`) and stub
 Contentful with `e2e/src/fixtures/portfolio-entry.json`, so they need no credentials.
 
+## CI
+
+GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on pull requests into
+and pushes to `dev` and `main`: typecheck, lint, unit tests and build in one job, and `npm run e2e`
+in another. Amplify deploys separately; a successful Amplify build doesn't mean these checks pass.
+
 ## Layout
 
 ```
